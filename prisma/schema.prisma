@@ -1,0 +1,72 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Level {
+  Administrator
+  User
+}
+
+enum Status {
+  Aktif
+  Belum_Aktif @map("Belum Aktif")
+}
+
+model tb_users {
+  id String @id @db.VarChar(10)
+  nama_lengkap String @db.VarChar(30)
+  email String @db.VarChar(50)
+  password String @db.VarChar(100)
+  level Level @default(User)
+  status Status @default(Belum_Aktif)
+  history tb_history[]
+  created_at DateTime @default(now())
+  update_at DateTime @updatedAt
+}
+
+model tb_penyakit {
+  id String @id @db.VarChar(3)
+  nama_penyakit String @db.VarChar(30)
+  keterangan_penyakit String @db.Text
+  solusi String @db.Text
+  history tb_history[]
+}
+
+model tb_gejala {
+  id String @id @db.VarChar(3)
+  nama_gejala String @db.VarChar(100)
+  bobot_awal Decimal @db.Decimal(3, 2)
+  pertanyaan_gejala String @db.VarChar(255)
+}
+
+model tb_training {
+  id String @id @db.VarChar(10)
+  training_data Json @db.Json
+  target String @db.VarChar(3)
+  created_at DateTime @default(now())
+}
+
+model tb_config {
+  id String @id @db.VarChar(10)
+  nama_config String @unique @db.VarChar(30)
+  value String @db.VarChar(10)
+  update_at DateTime @updatedAt
+}
+
+model tb_history {
+  id String @id @db.VarChar(10)
+  user_id String @db.VarChar(10)
+  user tb_users @relation(fields: [user_id], references: [id])
+  testing_data Json @db.Json
+  result_id String @db.VarChar(3)
+  result tb_penyakit @relation(fields: [result_id], references: [id])
+  created_at DateTime @default(now())
+}
