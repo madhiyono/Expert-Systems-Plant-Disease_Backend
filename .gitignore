@@ -1,0 +1,52 @@
+### Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+### Environment variables
+# Keep environment variables out of version control
+.env
+.env.*
+!.env.example
+prisma/.env
+
+### Logs
+logs/
+*.log
+logs/*.log
+
+### Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+### Coverage
+coverage/
+.nyc_output/
+
+### Build / caches / temp
+dist/
+build/
+.cache/
+tmp/
+temp/
+
+### Editors / IDE
+.vscode/
+.idea/
+
+### OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+### Prisma
+# Keep migrations tracked! Do not ignore prisma/migrations
+prisma/dev.db
+prisma/*.db
+*.sqlite
+*.sqlite-journal
